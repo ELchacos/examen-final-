@@ -4,30 +4,35 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Inicio</title>
-        <link rel="stylesheet" type="text/css" href="/css/Estilos.css">
-
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ExamenUH - Inicio</title>
+    <link rel="stylesheet" type="text/css" href="/css/Preguntas.css" />
 </head>
-<body>
-    <form id="form1" runat="server">
-        <div>
-                       <ul>
-  <li><a class="active" href="inicio.aspx">Inicio </a></li>
-  <li><a href="Clientes.aspx">Clientes</a></li>
-  <li><a href="#contact">Contactos</a></li>
-  <li><a href="#about">Ayuda</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </li>
-</ul>
-            <div>
-            <h2>    <asp:Label ID="lblnombre" runat="server" Text=""></asp:Label> </h2>
-            </div>
-        <div>
+<body class="exam-page">
+    <form id="form1" runat="server" class="exam-form">
+        <header class="exam-header">
+            <h1>ExamenUH</h1>
+            <p class="exam-subtitle">
+                <asp:Label ID="lblnombre" runat="server" Text=""></asp:Label>
+            </p>
+        </header>
 
-            <asp:Image ID="Image1" runat="server" Height="525px" ImageUrl="~/Imagenes/fondos institucionales_Mesa de trabajo 1 copia 4.png" Width="568px" />
-        </div>
-            <div>
-                <asp:ImageButton ID="ImageButton1" runat="server" ImageUrl="~/Imagenes/homeicono.png"  Height="57px" OnClick="ImageButton1_Click" Width="75px" /> 
+        <main>
+            <section class="question-card">
+                <h2 class="section-title">Examen final de Programación 2</h2>
+                <p>El examen tiene preguntas de selección única. Puedes avanzar y regresar con
+                   <strong>Anterior</strong> y <strong>Siguiente</strong>; tus respuestas se guardan solas.
+                   Se aprueba con <strong>70</strong>.</p>
+                <asp:Label ID="lblMensaje" runat="server" Text="" CssClass="mensaje-error"></asp:Label>
+            </section>
+
+            <div class="exam-actions">
+                <asp:Button ID="btnSalir" runat="server" Text="Cerrar sesión" OnClick="btnSalir_Click" CssClass="exam-button exam-button-secondary" />
+                <asp:Button ID="btnHistorial" runat="server" Text="Ver historial" OnClick="btnHistorial_Click" CssClass="exam-button exam-button-secondary" />
+                <asp:Button ID="btnIniciar" runat="server" Text="Iniciar examen" OnClick="btnIniciar_Click" CssClass="exam-button exam-button-primary" />
             </div>
+        </main>
     </form>
 </body>
 </html>

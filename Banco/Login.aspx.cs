@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using Banco.CapaLogica;
+using Banco.Entidades;
 
 namespace Banco
 {
@@ -11,19 +8,38 @@ namespace Banco
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
         }
 
-        protected void Unnamed1_Click(object sender, EventArgs e)
+        protected void btnIngresar_Click(object sender, EventArgs e)
         {
-            if (CapaLogica.Usuarios_Logica.validausuario(txtusuario.Text, txtcontrasena.Text) == 1)
+            Usuario usuario = null;
+
+            try
             {
-                Response.Redirect("CapaPresentacion/inicio.aspx");
+                // La pagina NO revisa la clave ni abre conexiones: se lo pide a la capa de logica
+                usuario = Usuario_Logica.ValidarUsuario(txtusuario.Text, txtcontrasena.Text);
             }
-            else
+            catch (Exception)
             {
-                CapaLogica.JavaScriptHelper.MostrarAlerta(this, "Usuario o contraseña incorrectos.");
+                lblMensaje.Text = "No se pudo conectar con la base de datos. Intente de nuevo.";
+                return;
             }
+
+            if (usuario == null)
+            {
+                // Mensaje generico: no revela si fallo el correo o la clave
+                lblMensaje.Text = "Correo o clave incorrectos.";
+                return;
+            }
+
+            // Guardamos al usuario en SU sesion. Cada usuario conectado tiene su propia Session,
+            // por eso dos personas no se mezclan (a diferencia de las variables static).
+            Session.Clear();
+            Session["IdUsuario"] = usuario.IdUsuario;
+            Session["Nombre"] = usuario.NombreCompleto;
+            Session["Rol"] = usuario.Rol;
+
+            Response.Redirect("~/CapaPresentacion/Inicio.aspx");
         }
     }
 }
