@@ -1,113 +1,169 @@
-﻿using Banco.Capa_Logica;
-using Banco.CapaDatos;
-using Banco.CapaPresentacion;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using Banco.CapaLogica;
+using Banco.CapaDatos;
+using Banco.Entidades;
 
 namespace Banco.CapaLogica
 {
+    // Reglas del negocio del examen: calificar, decidir si aprueba y quien puede ver un resultado.
+    // NO hay variables static que guarden datos de un usuario: cada usuario guarda lo suyo
+    // en su propia Session y en la base de datos.
     public class Examen_Logica
     {
-        public static List<Cls_Preguntas> preguntasExamen = new List<Cls_Preguntas>();
-        
+        public const decimal NOTA_MINIMA = 70;
 
-
-        public static List<Cls_Preguntas> ObtenerPreguntas()
+        public static int IniciarIntento(int idUsuario)
         {
-            int retorno = 0;
-            
-
-            SqlConnection Conn = new SqlConnection();
-            
-            try
-            {
-
-                using (Conn = DBconn.obtenerConexion())
-                {
-                    SqlCommand cmd = new SqlCommand("Preguntas", Conn)
-                    {
-                        CommandType = CommandType.StoredProcedure
-                    };
-                    retorno = cmd.ExecuteNonQuery();
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            Cls_Preguntas Cls_Preguntas = new Cls_Preguntas();  
-                            Cls_Preguntas.id = reader.GetInt32(0);
-                            Cls_Preguntas.Descripcion = reader.GetString(1);
-                            preguntasExamen.Add(Cls_Preguntas);
-                        }
-
-                    }
-                    Cls_Preguntas.Cantidad = preguntasExamen.Count;
-                }
-            }
-            catch (System.Data.SqlClient.SqlException ex)
-            {
-                return preguntasExamen;
-            }
-            finally
-            {
-                Conn.Close();
-                Conn.Dispose();
-            }
-
-            return preguntasExamen;
+            return Examen_Datos.IniciarIntento(idUsuario);
         }
 
-
-        public static List<Cls_Respuetas> ObtenerRespuestas(int codigoPregunta)
+        public static List<Pregunta> ObtenerPreguntas()
         {
-            int retorno = 0;
-
-            List<Cls_Respuetas> respuestasExamen = new List<Cls_Respuetas>();
-            SqlConnection Conn = new SqlConnection();
-
-            try
-            {
-
-                using (Conn = DBconn.obtenerConexion())
-                {
-                    SqlCommand cmd = new SqlCommand("Respuestas", Conn)
-                    {
-                        CommandType = CommandType.StoredProcedure
-                    };
-                    cmd.Parameters.Add(new SqlParameter("@codigopregunta", codigoPregunta));
-                    retorno = cmd.ExecuteNonQuery();
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            Cls_Respuetas Cls_Respuetas = new Cls_Respuetas();
-                            Cls_Respuetas.codigopregunta = reader.GetInt32(0);
-                            Cls_Respuetas.id = reader.GetInt32(2);
-                            Cls_Respuetas.Descripcion = reader.GetString(3);
-                            Cls_Respuetas.correcta = reader.GetBoolean(5);
-                            respuestasExamen.Add(Cls_Respuetas);
-                        }
-
-                    }
-                    Cls_Respuetas.cantidad = respuestasExamen.Count;
-                }
-            }
-            catch (System.Data.SqlClient.SqlException ex)
-            {
-                return respuestasExamen;
-            }
-            finally
-            {
-                Conn.Close();
-                Conn.Dispose();
-            }
-
-            return respuestasExamen;
+            return Examen_Datos.ListarPreguntasExamen();
         }
 
+        public static List<Respuesta> ObtenerRespuestas(int idPregunta)
+        {
+            return Examen_Datos.RespuestasPorPregunta(idPregunta);
+        }
+
+        public static int RespuestaElegida(int idIntento, int idPregunta)
+        {
+            return Examen_Datos.RespuestaElegida(idIntento, idPregunta);
+        }
+
+        // Devuelve true si la respuesta se guardo
+        public static bool GuardarRespuesta(int idIntento, int idUsuario, int idPregunta, int idRespuesta)
+        {
+            return Examen_Datos.GuardarRespuesta(idIntento, idUsuario, idPregunta, idRespuesta) > 0;
+        }
+
+        // Regla de la nota: escala de 0 a 100
+        //   nota = aciertos * 100 / total de preguntas
+        // Ejemplo: 15 aciertos de 20 -> 15 * 100 / 20 = 75
+        public static decimal CalcularNota(int aciertos, int totalPreguntas)
+        {
+            if (totalPreguntas == 0)
+            {
+                return 0;
+            }
+
+            decimal nota = (decimal)aciertos * 100 / totalPreguntas;
+            return Math.Round(nota, 2);
+        }
+
+        // Regla de aprobacion: se aprueba con 70 o mas
+        public static bool EstaAprobado(decimal nota)
+        {
+            return nota >= NOTA_MINIMA;
+        }
+
+        // Cuenta cuantas preguntas acerto
+        public static int ContarAciertos(List<DetalleResultado> detalle)
+        {
+            int aciertos = 0;
+            for (int i = 0; i < detalle.Count; i++)
+            {
+                if (detalle[i].Acerto)
+                {
+                    aciertos++;
+                }
+            }
+            return aciertos;
+        }
+
+        // Solo las preguntas que fallo (o que dejo sin responder)
+        public static List<DetalleResultado> PreguntasFalladas(List<DetalleResultado> detalle)
+        {
+            List<DetalleResultado> falladas = new List<DetalleResultado>();
+            for (int i = 0; i < detalle.Count; i++)
+            {
+                if (!detalle[i].Acerto)
+                {
+                    falladas.Add(detalle[i]);
+                }
+            }
+            return falladas;
+        }
+
+        public static List<DetalleResultado> ObtenerDetalle(int idIntento)
+        {
+            return Examen_Datos.DetalleResultado(idIntento);
+        }
+
+        // Califica el intento y lo cierra.
+        // La nota se calcula con lo que esta GUARDADO en la base de datos (IntentoDetalle),
+        // no con clics ni puntos acumulados: por eso no se puede "sumar puntos" repitiendo acciones.
+        public static void FinalizarIntento(int idIntento, int idUsuario)
+        {
+            List<DetalleResultado> detalle = Examen_Datos.DetalleResultado(idIntento);
+            int aciertos = ContarAciertos(detalle);
+            decimal nota = CalcularNota(aciertos, detalle.Count);
+            bool aprobado = EstaAprobado(nota);
+
+            // Si el intento ya estaba cerrado, el procedimiento no cambia nada
+            Examen_Datos.FinalizarIntento(idIntento, idUsuario, nota, aprobado);
+        }
+
+        // Datos generales de un intento, con su texto de estado
+        public static Intento ObtenerIntento(int idIntento)
+        {
+            Intento intento = Examen_Datos.ObtenerIntento(idIntento);
+            if (intento != null)
+            {
+                intento.Estado = TextoEstado(intento);
+            }
+            return intento;
+        }
+
+        // Reglas para ver un resultado:
+        //  - el administrador ve todos
+        //  - el estudiante solo ve los suyos, y solo si ya los termino
+        //    (si no, podria ver las respuestas correctas a mitad del examen)
+        public static bool PuedeVerIntento(Intento intento, int idUsuario, string rol)
+        {
+            if (intento == null)
+            {
+                return false;
+            }
+            if (Usuario_Logica.EsAdministrador(rol))
+            {
+                return true;
+            }
+            return intento.IdUsuario == idUsuario && intento.Finalizado;
+        }
+
+        // Historial: el administrador ve todos, el estudiante solo los suyos
+        public static List<Intento> Historial(int idUsuario, string rol)
+        {
+            List<Intento> lista;
+            if (Usuario_Logica.EsAdministrador(rol))
+            {
+                lista = Examen_Datos.HistorialTodos();
+            }
+            else
+            {
+                lista = Examen_Datos.HistorialUsuario(idUsuario);
+            }
+
+            for (int i = 0; i < lista.Count; i++)
+            {
+                lista[i].Estado = TextoEstado(lista[i]);
+            }
+            return lista;
+        }
+
+        private static string TextoEstado(Intento intento)
+        {
+            if (!intento.Finalizado)
+            {
+                return "Sin terminar";
+            }
+            if (intento.Aprobado)
+            {
+                return "Aprobado";
+            }
+            return "Reprobado";
+        }
     }
 }

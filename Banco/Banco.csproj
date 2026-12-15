@@ -67,13 +67,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="basedatos\basedatos.txt" />
-    <Content Include="CapaPresentacion\Clientes.aspx" />
+    <Content Include="CapaPresentacion\Historial.aspx" />
     <Content Include="CapaPresentacion\Inicio.aspx" />
-    <Content Include="CapaPresentacion\Menu.aspx" />
     <Content Include="CapaPresentacion\Notafinal.aspx" />
     <Content Include="CapaPresentacion\Preguntas.aspx" />
-    <Content Include="CapaPresentacion\WebForm1.aspx" />
     <Content Include="css\bootstrap.min.css" />
     <Content Include="css\bootstrap\mixins\_border-radius.css" />
     <Content Include="css\bootstrap\mixins\_reset-text.css" />
@@ -88,7 +85,6 @@
     <Content Include="Imagenes\fondos institucionales_Mesa de trabajo 1 copia 4.png" />
     <Content Include="Imagenes\homeicono.png" />
     <Content Include="images\bg.jpg" />
-    <Content Include="index.html" />
     <Content Include="js\bootstrap.min.js" />
     <Content Include="js\jquery.min.js" />
     <Content Include="js\main.js" />
@@ -97,22 +93,22 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CapaDatos\Cls_Preguntas.cs" />
-    <Compile Include="CapaDatos\Cls_Respuetas.cs" />
-    <Compile Include="CapaDatos\cls_usuarios.cs" />
-    <Compile Include="CapaLogica\Cliente_Logica.cs" />
-    <Compile Include="CapaLogica\DBconn.cs" />
-    <Compile Include="CapaDatos\cls_cliente.cs" />
-    <Compile Include="CapaDatos\cls_cuentacliente.cs" />
+    <Compile Include="CapaDatos\DBconn.cs" />
+    <Compile Include="CapaDatos\Examen_Datos.cs" />
+    <Compile Include="CapaDatos\Usuario_Datos.cs" />
     <Compile Include="CapaLogica\Examen_Logica.cs" />
-    <Compile Include="CapaLogica\JavaScriptHelper.cs" />
-    <Compile Include="CapaLogica\Usuarios_Logica.cs" />
-    <Compile Include="CapaPresentacion\Clientes.aspx.cs">
-      <DependentUpon>Clientes.aspx</DependentUpon>
+    <Compile Include="CapaLogica\Usuario_Logica.cs" />
+    <Compile Include="Entidades\DetalleResultado.cs" />
+    <Compile Include="Entidades\Intento.cs" />
+    <Compile Include="Entidades\Pregunta.cs" />
+    <Compile Include="Entidades\Respuesta.cs" />
+    <Compile Include="Entidades\Usuario.cs" />
+    <Compile Include="CapaPresentacion\Historial.aspx.cs">
+      <DependentUpon>Historial.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="CapaPresentacion\Clientes.aspx.designer.cs">
-      <DependentUpon>Clientes.aspx</DependentUpon>
+    <Compile Include="CapaPresentacion\Historial.aspx.designer.cs">
+      <DependentUpon>Historial.aspx</DependentUpon>
     </Compile>
     <Compile Include="CapaPresentacion\Inicio.aspx.cs">
       <DependentUpon>Inicio.aspx</DependentUpon>
@@ -120,13 +116,6 @@
     </Compile>
     <Compile Include="CapaPresentacion\Inicio.aspx.designer.cs">
       <DependentUpon>Inicio.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="CapaPresentacion\Menu.aspx.cs">
-      <DependentUpon>Menu.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="CapaPresentacion\Menu.aspx.designer.cs">
-      <DependentUpon>Menu.aspx</DependentUpon>
     </Compile>
     <Compile Include="CapaPresentacion\Notafinal.aspx.cs">
       <DependentUpon>Notafinal.aspx</DependentUpon>
@@ -142,13 +131,6 @@
     <Compile Include="CapaPresentacion\Preguntas.aspx.designer.cs">
       <DependentUpon>Preguntas.aspx</DependentUpon>
     </Compile>
-    <Compile Include="CapaPresentacion\WebForm1.aspx.cs">
-      <DependentUpon>WebForm1.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="CapaPresentacion\WebForm1.aspx.designer.cs">
-      <DependentUpon>WebForm1.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -159,15 +141,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="css\.DS_Store" />
-    <Content Include="css\bootstrap\.DS_Store" />
-    <Content Include="css\bootstrap\mixins\.DS_Store" />
-    <Content Include="fonts\.DS_Store" />
-    <Content Include="images\.DS_Store" />
-    <Content Include="js\.DS_Store" />
     <None Include="packages.config" />
-    <Content Include="scss\.DS_Store" />
-    <Content Include="scss\bootstrap\.DS_Store" />
     <Content Include="scss\bootstrap\bootstrap-grid.scss" />
     <Content Include="scss\bootstrap\bootstrap-reboot.scss" />
     <Content Include="scss\bootstrap\bootstrap.scss" />
