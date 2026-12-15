@@ -179,3 +179,89 @@ body.exam-page {
         width: 100%;
     }
 }
+
+/* ===== Agregado para el examen final ===== */
+
+/* RadioButtonList con RepeatLayout="UnorderedList": cada opcion es un <li> */
+ul.answers-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+ul.answers-list li {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 16px;
+    font-size: 1rem;
+    line-height: 1.4;
+    background: #f8fafc;
+    border: 1px solid var(--exam-border);
+    border-radius: 10px;
+}
+
+ul.answers-list li:hover {
+    background: var(--exam-accent);
+    border-color: #93c5fd;
+}
+
+ul.answers-list input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 12px 0 0;
+    accent-color: var(--exam-primary);
+}
+
+ul.answers-list label {
+    cursor: pointer;
+}
+
+.exam-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.mensaje-error {
+    display: block;
+    margin-top: 12px;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.resultado .nota {
+    margin: 0 0 8px;
+    color: var(--exam-primary-dark);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Tablas (GridView) */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tabla th,
+.tabla td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--exam-border);
+}
+
+.tabla th {
+    color: var(--exam-primary-dark);
+    background: var(--exam-accent);
+}
+
+.tabla a {
+    color: var(--exam-primary);
+    font-weight: 600;
+}
+
+.answers-card {
+    overflow-x: auto;   /* en celular la tabla se puede deslizar */
+}

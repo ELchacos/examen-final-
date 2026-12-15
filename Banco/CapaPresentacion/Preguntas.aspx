@@ -4,7 +4,8 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Examen final</title>
     <link rel="stylesheet" type="text/css" href="/css/Preguntas.css" />
 </head>
@@ -17,18 +18,18 @@
 
         <main>
             <section class="question-card">
-                <h2 class="section-title">Pregunta</h2>
-                <asp:Label ID="lblpregunta" runat="server" Text="Label" CssClass="question-text"></asp:Label>
+                <h2 class="section-title">
+                    <asp:Label ID="lblProgreso" runat="server" Text=""></asp:Label>
+                </h2>
+                <asp:Label ID="lblpregunta" runat="server" Text="" CssClass="question-text"></asp:Label>
             </section>
 
             <section class="answers-card">
                 <h2 class="section-title">Respuestas</h2>
-                <div class="answers-list">
-                    <asp:RadioButton ID="RadioButton1" runat="server" GroupName="Respuestas" CssClass="respuesta" />
-                    <asp:RadioButton ID="RadioButton2" runat="server" GroupName="Respuestas" CssClass="respuesta" />
-                    <asp:RadioButton ID="RadioButton3" runat="server" GroupName="Respuestas" CssClass="respuesta" />
-                    <asp:RadioButton ID="RadioButton4" runat="server" GroupName="Respuestas" CssClass="respuesta" />
-                </div>
+                <%-- Un solo control que crea un RadioButton por cada respuesta de la BD (2, 3, 4...) --%>
+                <asp:RadioButtonList ID="rblRespuestas" runat="server" RepeatLayout="UnorderedList" CssClass="answers-list">
+                </asp:RadioButtonList>
+                <asp:Label ID="lblMensaje" runat="server" Text="" CssClass="mensaje-error"></asp:Label>
             </section>
 
             <div class="exam-actions">
